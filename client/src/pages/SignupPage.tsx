@@ -36,7 +36,7 @@ const SignupPage: React.FC = () => {
         <div className="max-w-[400px] w-full mx-auto">
           <h1 className="text-4xl font-bold mb-4 tracking-tight text-black">Create your account</h1>
           <p className="text-[#6B7280] text-sm mb-10 leading-relaxed max-w-[320px]">
-            Join the workspace and organize your tasks with Tuga's App. Get started for free.
+            Join the workspace and organize your tasks with Flowbit. Get started for free.
           </p>
 
           <form onSubmit={submit} className="space-y-4">
@@ -170,7 +170,7 @@ const SignupPage: React.FC = () => {
             Make your work easier and organized
           </p>
           <p className="text-xl font-bold text-black">
-            with <span className="text-black">Tuga's App</span>
+            with <span className="text-black">Flowbit</span>
           </p>
         </div>
       </div>
