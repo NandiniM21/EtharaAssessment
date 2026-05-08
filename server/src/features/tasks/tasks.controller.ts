@@ -19,7 +19,7 @@ export const getTasks = async (req: AuthRequest, res: Response): Promise<void> =
 
 export const getTask = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const task = await tasksService.getTaskById(req.params.id);
+    const task = await tasksService.getTaskById(req.params.id as string);
     if (!task) {
       sendError(res, 'Task not found.', 404);
       return;
@@ -50,7 +50,7 @@ export const createTask = async (req: AuthRequest, res: Response): Promise<void>
 
 export const updateTask = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const task = await tasksService.updateTask(req.params.id, req.body, req.user!.id, req.user!.role);
+    const task = await tasksService.updateTask(req.params.id as string, req.body, req.user!.id, req.user!.role);
     sendSuccess(res, task, 'Task updated successfully.');
   } catch (error: any) {
     if (error.name === 'ValidationError') {
@@ -63,7 +63,7 @@ export const updateTask = async (req: AuthRequest, res: Response): Promise<void>
 
 export const deleteTask = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    await tasksService.deleteTask(req.params.id);
+    await tasksService.deleteTask(req.params.id as string);
     sendSuccess(res, null, 'Task deleted successfully.');
   } catch (error) {
     sendError(res, 'Failed to delete task.');

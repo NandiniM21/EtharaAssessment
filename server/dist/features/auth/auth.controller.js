@@ -1,0 +1,91 @@
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getMe = exports.login = exports.register = void 0;
+const apiResponse_1 = require("../../utils/apiResponse");
+const authService = __importStar(require("./auth.service"));
+const register = async (req, res) => {
+    try {
+        const { name, email, password, role } = req.body;
+        if (!name || !email || !password) {
+            (0, apiResponse_1.sendError)(res, 'Name, email, and password are required.', 400);
+            return;
+        }
+        const result = await authService.registerUser(name, email, password, role);
+        (0, apiResponse_1.sendSuccess)(res, result, 'User registered successfully.', 201);
+    }
+    catch (error) {
+        if (error.name === 'ValidationError') {
+            (0, apiResponse_1.sendError)(res, error.message, 400);
+            return;
+        }
+        (0, apiResponse_1.sendError)(res, 'Registration failed.');
+    }
+};
+exports.register = register;
+const login = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) {
+            (0, apiResponse_1.sendError)(res, 'Email and password are required.', 400);
+            return;
+        }
+        const result = await authService.loginUser(email, password);
+        (0, apiResponse_1.sendSuccess)(res, result, 'Login successful.');
+    }
+    catch (error) {
+        if (error.name === 'ValidationError') {
+            (0, apiResponse_1.sendError)(res, error.message, 400);
+            return;
+        }
+        (0, apiResponse_1.sendError)(res, 'Login failed.');
+    }
+};
+exports.login = login;
+const getMe = async (req, res) => {
+    try {
+        if (!req.user) {
+            (0, apiResponse_1.sendError)(res, 'Not authenticated.', 401);
+            return;
+        }
+        const user = await authService.getCurrentUser(req.user.id);
+        (0, apiResponse_1.sendSuccess)(res, user, 'User profile retrieved.');
+    }
+    catch (error) {
+        (0, apiResponse_1.sendError)(res, error.message, 400);
+    }
+};
+exports.getMe = getMe;
+//# sourceMappingURL=auth.controller.js.map

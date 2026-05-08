@@ -1,0 +1,1 @@
+{"version":3,"file":"apiResponse.d.ts","sourceRoot":"","sources":["../../src/utils/apiResponse.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAEnC,eAAO,MAAM,WAAW,GAAI,KAAK,QAAQ,EAAE,MAAM,GAAG,EAAE,gBAAmB,EAAE,mBAAgB,uCAM1F,CAAC;AAEF,eAAO,MAAM,SAAS,GAAI,KAAK,QAAQ,EAAE,gBAAiC,EAAE,mBAAgB,EAAE,SAAS,GAAG,uCAMzG,CAAC"}

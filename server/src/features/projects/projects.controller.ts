@@ -24,7 +24,7 @@ export const getProjects = async (req: AuthRequest, res: Response): Promise<void
 
 export const getProject = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const project = await projectsService.getProjectById(req.params.id);
+    const project = await projectsService.getProjectById(req.params.id as string);
     if (!project) {
       sendError(res, 'Project not found.', 404);
       return;
@@ -53,7 +53,7 @@ export const createProject = async (req: AuthRequest, res: Response): Promise<vo
 export const updateProject = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { title, description } = req.body;
-    const project = await projectsService.updateProject(req.params.id, { title, description });
+    const project = await projectsService.updateProject(req.params.id as string, { title, description });
     sendSuccess(res, project, 'Project updated successfully.');
   } catch (error) {
     sendError(res, 'Failed to update project.');
@@ -62,7 +62,7 @@ export const updateProject = async (req: AuthRequest, res: Response): Promise<vo
 
 export const deleteProject = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    await projectsService.deleteProject(req.params.id);
+    await projectsService.deleteProject(req.params.id as string);
     sendSuccess(res, null, 'Project deleted successfully.');
   } catch (error) {
     sendError(res, 'Failed to delete project.');
